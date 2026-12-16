@@ -10,9 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = field('password');
     if (!validName($name)) {
         $error = 'Use 3 to 16 letters, numbers or underscores for your username.';
-    } elseif (strlen($password) < 8 || strlen($password) > 72 ||
+    } elseif (strlen($password) > 72 || !preg_match('/^.{8,}$/us', $password) ||
               trim($password) === '' || strpos($password, "\0") !== false) {
-        $error = 'Use a password of 8 to 72 bytes with at least one non-space character.';
+        $error = 'Use at least 8 characters, up to 72 bytes. Include a non-space character.';
     } else {
         $path = accountFile($name);
         // Mode x only creates new files, so a duplicate cannot overwrite an account.
