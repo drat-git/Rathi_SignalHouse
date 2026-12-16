@@ -51,15 +51,31 @@ function validName($name) {
 }
 
 function accountFile($name) {
-    // Only validated usernames reach this function. Keep hashes outside the site.
-    $folder = sys_get_temp_dir() . '/signalhouse-' . md5(__DIR__);
-    if (!is_dir($folder)) {
-        @mkdir($folder, 0700);
+    $file = strtolower($name) . '.txt';
+    $legacy = sys_get_temp_dir() . '/signalhouse-' . md5(__DIR__) . '/' . $file;
+    $webFolder = dirname(__DIR__, 2);
+    $folder = getenv('SIGNALHOUSE_ACCOUNT_DIR');
+    if (!$folder && basename($webFolder) === 'public_html') {
+        $folder = dirname($webFolder) . '/signalhouse-accounts';
+    } elseif (!$folder && PHP_SAPI === 'cli-server' && getenv('HOME')) {
+        $folder = getenv('HOME') . '/.signalhouse-accounts';
     }
-    if (!is_dir($folder) || is_link($folder) || !is_writable($folder)) {
-        return false;
+    if ($folder && !is_dir($folder)) @mkdir($folder, 0700);
+    $private = $folder ? realpath($folder) : false;
+    if ($private && !is_link($folder)) {
+        $roots = [realpath(dirname(__DIR__))];
+        if (!empty($_SERVER['DOCUMENT_ROOT'])) $roots[] = realpath($_SERVER['DOCUMENT_ROOT']);
+        if (basename($webFolder) === 'public_html') $roots[] = realpath($webFolder);
+        foreach ($roots as $root) {
+            if ($root && strpos($private . '/', rtrim($root, '/') . '/') === 0) return false;
+        }
+        $path = $private . '/' . $file;
+        if (is_link($path)) return false;
+        if (is_file($path)) return $path;
     }
-    return $folder . '/' . strtolower($name) . '.txt';
+    // Older accounts still sign in and their names stay reserved during migration.
+    if (!is_link(dirname($legacy)) && is_file($legacy) && !is_link($legacy)) return $legacy;
+    return $private && !is_link($folder) && is_writable($private) ? $private . '/' . $file : false;
 }
 
 function clockTime($seconds) {

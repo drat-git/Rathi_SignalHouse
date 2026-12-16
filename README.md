@@ -6,9 +6,9 @@ A ship is approaching a dark lighthouse. Solve a number sequence, decode a radio
 
 ## Setup
 
-Use PHP 7.3 or newer with sessions and a writable temporary directory. From the project folder, run `php -S 127.0.0.1:8080` and open http://127.0.0.1:8080/. No database or package installation is needed.
+Use PHP 7.3 or newer with sessions. From the project folder, run `php -S 127.0.0.1:8080` and open http://127.0.0.1:8080/. The local server stores password hashes in `~/.signalhouse-accounts/`.
 
-For CODD, create `public_html/Rathi_SignalHouse/` and upload the root PHP files plus `includes/`, `css/` and `images/` by SFTP. Open the live link above. The shared session functions, navigation and puzzle array are in `includes/`. Each account has a password hash in a private folder under PHP’s temporary directory. Server cleanup can remove accounts.
+On CODD the game goes in `public_html/Rathi_SignalHouse/`. The account folder goes beside `public_html`, at `~/signalhouse-accounts/`. Give the PHP process access to read and create account files there. Another private directory can be selected with the server setting `SIGNALHOUSE_ACCOUNT_DIR`. For an existing installation, copy the original hash files into the private directory without replacing existing names. Older accounts remain readable from the original folder during the move.
 
 ## Play
 

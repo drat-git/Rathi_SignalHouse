@@ -16,17 +16,17 @@
     <p>Technical criteria for The PHP Vault, adapted from the
         <a href="https://codd.cs.gsu.edu/~lhenry23/Web/Projects/Project2/v1/Grading_Rubric.html">CSC 4370 scoring guide</a>.</p>
     <h2>Required project implementation</h2>
-    <p>Use sessions to rank finished runs. Validate forms, register players and protect the game. PHP must check answers for at least three rooms, charge for hints and save the final score and time.</p>
+    <p>Each of the five requirements earns up to 6 points. Preserve the game and rank completed scores in the session. Validate a PHP form and show its result. Support registration, sign-in, protected pages and logout. Use PHP for scoring and room changes. For The PHP Vault, check three puzzles by POST, unlock each room on a correct answer, charge for clues and record the final score and time.</p>
     <h2>Room hints</h2>
-    <p>Choose the clue using the current room and the number of wrong answers. Show the player the result. Document the rule, one limit and at least three tests, including a boundary case.</p>
+    <p>Choose a clue tier using the room and its attempt count (8 points). Carry the state between PHP pages (4). Give the player a clue they can act on (3). Document three cases, including a normal case and a boundary or failure (3). Explain the rule, its inputs and one limitation in the README and presentation (part of the 2-point explanation criterion).</p>
     <h2>Secure PHP and code quality</h2>
-    <p>Check input, protect the session, escape displayed values and hash passwords. Organize shared code so each page has a clear purpose.</p>
+    <p>Validate inputs and explain errors (4 points). Initialize sessions consistently, check access and end the session on logout (4). Escape displayed input and use password_hash() and password_verify() (4). Give files and shared functions clear responsibilities (3).</p>
     <h2>HTML, CSS and usability</h2>
-    <p>Use labels, visible keyboard focus and clear feedback. Keep the main controls usable on desktop and mobile screens.</p>
+    <p>Use semantic markup, labels and visible focus or status feedback (3 points). Keep controls usable on desktop and mobile screens without sideways scrolling (3). Make navigation and action results clear (2). Use consistent styles and organize the assets (2).</p>
     <h2>Repository and documentation</h2>
-    <p>Include the complete source, meaningful commits, a setup guide, a development journal and a report that connects technical problems to their solutions.</p>
+    <p>The repository criterion covers the complete project and meaningful commit history (3 points). The README and development record cover setup, features, the hint rule, tests and design decisions (3).</p>
     <h2>Presentation and submission</h2>
-    <p>Demonstrate the CODD game and its code in a 20–30 minute recording. Answer 10–15 questions, including the five implementation questions. Provide working CODD, repository and video links.</p>
+    <p>The recording criterion calls for a 20–30 minute demonstration of the CODD game and its code (4 points). Answer all five implementation-defense questions and 5–10 questions from Q1–Q11 (5). The submission criterion covers working CODD, repository and recording links, PHP execution, and the deadline (6).</p>
 </main>
 </body>
 </html>
